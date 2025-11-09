@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Cybersecurity Tips</h1>
+            <nav class="navigation">
+                <a href="#">Overview</a>
+                <a href="#">Tips</a>
+                <a href="#">Resources</a>
+                <a href="#">Checklist</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <div>
+        <p>
+            Hey! Welcome aboard — today we’re talking about the *stuff that actually keeps you safe online*.
+            These aren’t random buzzwords; these are the must-have habits that decide whether you stay secure or become another headline.
+            So, buckle up — here’s your short, sharp guide to protecting your digital life from the chaos out there.
+            </p>
+        
+        <h4>Disclaimer!</h4>
+        <p>You know, most people treat cybersecurity like flossing — everyone agrees it’s important, but somehow nobody does it until it hurts.
+
+            Yes, setting up 2FA feels like a pain. Updating software sounds boring. And backing up files? That’s basically the adult version of cleaning your room. But the thing is — the people who skip all that? They’re the ones who end up crying on Twitter about “losing everything.”
+
+            Practicing these habits isn’t about paranoia — it’s about convenience. Your convenience. Because spending ten minutes setting up security now is a lot better than spending ten hours explaining to your bank why “you” just bought plane tickets to Iceland.
+
+            So, yeah, some of this stuff feels tedious. Do it anyway. Future-you will thank you. Current-you will look smart. And hackers? They’ll hate you — which, honestly, is the best compliment you can get online.</p>
+
+        <p>Alright, here’s what we’ve got lined up — a handful of habits that can make the difference between being secure and being sorry.</p>
+
+
+        <!-- *********************************************************** PASSWORDS ******************************************************************** -->
+
+
+        <div class="password">
+            <h2>Passwords</h2>
+            <div>
+            <p class="pw-sub">How to make a password that won’t get you roasted, and what a hacker sees when they look at it.</p>
+            </div>
+        </header>
+
+        <div class="pw-block">
+            <h4>How to set a good password — quick steps</h4>
+            <ul class="pw-list">
+            <li><strong>Use a passphrase:</strong> 4 random words (like "river apple stone gate") are easier to remember and much stronger than a short word with symbols.</li>
+            <li><strong>Make it long:</strong> length is more important than weird symbols.</li>
+            <li><strong>One per site:</strong> don’t reuse passwords — if one site leaks, others fall too.</li>
+            <li><strong>Use a password manager:</strong> it generates and stores long passwords so you don’t have to memorize garbage.</li>
+            <li><strong>Enable MFA:</strong> add an authenticator app or hardware key where possible.</li>
+            </ul>
+        </div>
+
+        <div class="pw-block">
+            <h4>A hacker's view — simple terms</h4>
+            <p>There are two ways attackers try to break passwords:</p>
+            <ul class="pw-list">
+            <li><strong>Online attacks:</strong> trying to log in to a site. These are slow because sites block repeated guesses.</li>
+            <li><strong>Offline attacks:</strong> the worst case — attacker has a leaked password file and can try billions of guesses per second on their hardware. This is the one that breaks short passwords fast.</li>
+            </ul>
+        </div>
+
+        <div class="pw-block">
+            <h4>Why long passwords win</h4>
+            <p>Short random strings (like 8 characters) can be cracked in seconds by powerful GPUs. 
+            10–12 characters are harder, and 16+ or multi-word passphrases are nearly impossible to brute force.</p>
+            <p>If a site uses <code>bcrypt</code> or <code>argon2</code>, it slows down attacks even more, 
+            making passwords far safer. Still, the best defense is using long, unique passwords everywhere.</p>
+        </div>
+
+        <div class="pw-block">
+            <h4>Simple takeaway</h4>
+            <p>If you want a practical rule: use a password manager and either a randomly generated 16+ character password 
+            or a 4–6 word passphrase. Turn on MFA for important accounts. That's it.</p>
+        </div>
+            <div class="pw-table-wrap">
+                <table class="pw-table" border="white">
+                <thead>
+                    <tr>
+                    <th>Type</th>
+                    <th>Example</th>
+                    <th>Strength</th>
+                    <th>Estimated time (10,000,000,000/s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                    <td>All lowercase (26<sup>8</sup>)</td>
+                    <td><code>abcdefgh</code></td>
+                    <td class="badge very-weak">Very Weak</td>
+                    <td class="num">~20 seconds</td>
+                    </tr>
+
+                    <tr>
+                    <td>Includes uppercase (52<sup>8</sup>)</td>
+                    <td><code>Abcdefgh</code></td>
+                    <td class="badge weak">Weak</td>
+                    <td class="num">~1 hour</td>
+                    </tr>
+
+                    <tr>
+                    <td>Uppercase + digits (62<sup>8</sup>)</td>
+                    <td><code>Abcdefg1</code></td>
+                    <td class="badge moderate">Moderate</td>
+                    <td class="num">~6 hours</td>
+                    </tr>
+
+                    <tr>
+                    <td>Uppercase + digits + symbols (95<sup>8</sup>)</td>
+                    <td><code>Abcde1!#</code></td>
+                    <td class="badge strong">Strong</td>
+                    <td class="num">~7 days</td>
+                    </tr>
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                    <td colspan="4" id="pw8-assumptions" class="pw-assumptions">
+                        <strong>Notes:</strong> These are illustrative <em>offline</em> brute-force estimates (attacker has hashed/leaked database and no rate-limits). Real-world safety depends on server-side hashing (bcrypt/argon2) and site protections. For 8-char passwords, variety helps, but length is the dominant factor.
+                    </td>
+                    </tr>
+                </tfoot>
+                </table>
+            </div> 
+
+            <!-- ************************************************** 2 FA AUTHENTICATION ******************************************************************** -->
+
+
+        <div class="two-factor">
+    <h2>2-Factor Authentication (2FA)</h2>
+
+    <p>
+        Most people think using a strong password is enough — it’s not.  
+        Hackers don’t just guess passwords anymore; they steal them from leaks, trick people with fake login pages, or buy them online.  
+        That’s why 2-Factor Authentication (2FA) exists — it’s an extra step that proves *you’re really you*.
+    </p>
+
+    <h4>What actually is 2FA?</h4>
+    <p>
+        2FA means you need two things to log in:
+        <br>1️⃣ Something you <strong>know</strong> — your password.
+        <br>2️⃣ Something you <strong>have</strong> — your phone, fingerprint, or security key.
+        <br><br>
+        So even if someone steals your password, they still can’t enter without that second piece.
+    </p>
+
+    <h4>Why it matters (even if it feels annoying)</h4>
+    <p>
+        Yes, 2FA can be annoying — typing extra codes, opening apps, checking messages.  
+        But imagine losing all your accounts because someone got your password.  
+        That “extra 10 seconds” suddenly doesn’t sound so bad, right?  
+        2FA blocks over <strong>99% of account-hacking attempts</strong>.  
+        It’s not optional anymore — it’s survival.
+    </p>
+
+    <h4>Common types of 2FA</h4>
+    <ul>
+        <li><strong>Authenticator apps:</strong> Best option. You get 6-digit codes that change every 30 seconds. (Google Authenticator, Authy, etc.)</li>
+        <li><strong>SMS codes:</strong> Works, but not the safest. Hackers can sometimes steal your SIM card or intercept messages.</li>
+        <li><strong>Hardware keys:</strong> Small USB-like devices (like YubiKey) — super safe, especially for important accounts.</li>
+        <li><strong>Biometrics:</strong> Fingerprint or face unlock. Easy to use but only works on your own device.</li>
+    </ul>
+
+    <h4>How to make 2FA easier</h4>
+    <ul>
+        <li>Use an <strong>authenticator app</strong> — faster than waiting for SMS.</li>
+        <li>Turn on “<strong>Remember this device</strong>” for trusted devices so you don’t have to verify every single time.</li>
+        <li>Keep <strong>backup codes</strong> somewhere safe (a password manager or printed copy).</li>
+        <li>Link your <strong>2FA app to cloud backup</strong> (Authy allows this) so you don’t lose access if you change phones.</li>
+    </ul>
+
+    <h4>Final words</h4>
+    <p>
+        2FA might feel like a chore, but it’s the single easiest way to stop hackers cold.  
+        It turns a stolen password into a useless piece of text.  
+        So take a few minutes today, set it up, and make your accounts something no hacker can touch.
+    </p>
+</div>
+
+<!-- ************************************************** SOFTWARE UPDATES AND BACKUPs ******************************************************************** -->
+<div class="updates-backups">
+  <h2>Software updates & Backups</h2>
+
+  <div class="ub-block">
+    <p>
+      Updates and backups look boring, and yes — they feel like chores. But here’s the truth: updates patch holes attackers use, and backups let you recover without begging or paying. Together they stop a small problem from becoming a catastrophe.
+    </p>
+  </div>
+
+  <div class="ub-block">
+    <h4>Why updates matter (in plain words)</h4>
+    <p>
+      Software has bugs. Some bugs let attackers sneak in. When makers release updates, they’re usually fixing security holes. Not updating is like leaving a house window open and hoping no one notices.
+    </p>
+  </div>
+
+  <div class="ub-block">
+    <h4>How to keep updates simple</h4>
+    <ul class="ub-list">
+      <li><strong>Turn on automatic updates</strong> for your phone, OS, and browser — let the device do the work.</li>
+      <li><strong>For important systems</strong> (work servers, critical apps): test updates on one machine first, then update the rest during a maintenance window.</li>
+      <li><strong>Untrusted apps?</strong> Remove them. If you’re not using it, don’t keep it installed.</li>
+    </ul>
+  </div>
+
+  <div class="ub-block">
+    <h4>Why backups matter (simple)</h4>
+    <p>
+      Ransomware, accidental deletes, or a dead hard drive — these things happen. Backups mean you don’t lose your photos, schoolwork, or projects when the universe decides to be cruel.
+    </p>
+  </div>
+
+  <div class="ub-block">
+    <h4>Easy backup rules you’ll actually follow</h4>
+    <ul class="ub-list">
+      <li><strong>3-2-1 rule:</strong> Keep 3 copies of important files, on 2 different media, and 1 copy offsite (cloud or a drive you keep elsewhere).</li>
+      <li><strong>Automate it:</strong> Schedule backups so you don’t have to remember.</li>
+      <li><strong>Encrypt backups:</strong> protect the copies with a password so thieves can’t just read them.</li>
+      <li><strong>Test restores:</strong> once every few months, restore a file — if you can’t restore, your backup is useless.</li>
+    </ul>
+  </div>
+
+  <div class="ub-block">
+    <h4>Quick takeaway</h4>
+    <p>
+      Updates stop attackers from getting in. Backups get your life back when things break. Do both: enable auto-updates, automate backups, encrypt them, and test restores. Ten minutes now, no disaster later.
+    </p>
+  </div>
+</div>
+
+<!-- ************************************************* PRIVACY AND APP-PERMISSIONS ******************************************************************** -->
+
+
+<div class="privacy-section">
+  <h2>Privacy & App Permissions</h2>
+
+  <div class="pr-block">
+    <p class="pr-sub">
+      Apps and websites ask for way more access than they need. That’s not by accident — it’s business. You can stop sharing everything and still use the app. Here’s how to keep the useful stuff and block the creepy stuff.
+    </p>
+  </div>
+
+  <div class="pr-block">
+    <h4>Quick idea — what permissions mean</h4>
+    <p>
+      Permissions are the keys apps ask for: camera, mic, location, contacts. Giving them is like lending your phone to a stranger and trusting them not to snoop. Don’t do that.
+    </p>
+  </div>
+
+  <div class="pr-block">
+    <h4>What to check on your phone (do this)</h4>
+    <ul class="pr-list">
+      <li><strong>Location:</strong> Only allow while using the app, or never if the app doesn’t need it.</li>
+      <li><strong>Camera & Mic:</strong> Grant only when you’re actively using a feature that needs them.</li>
+      <li><strong>Contacts & Storage:</strong> Deny unless the app clearly needs this to work (messengers need contacts, photo editors need storage).</li>
+      <li><strong>Background access:</strong> Don’t give it unless the app absolutely needs to run in the background.</li>
+    </ul>
+  </div>
+
+  <div class="pr-block">
+    <h4>Browser privacy basics</h4>
+    <ul class="pr-list">
+      <li>Block third-party cookies and trackers in your browser settings.</li>
+      <li>Use private/incognito mode for sensitive sessions (banking, health).</li>
+      <li>Limit or remove unnecessary browser extensions — they often read everything you do.</li>
+    </ul>
+  </div>
+
+  <div class="pr-block">
+    <h4>How to make permissions painless</h4>
+    <ul class="pr-list">
+      <li>Use app settings to give temporary permissions and revoke them after use.</li>
+      <li>On Android, prefer “Allow only while using the app” for location and camera.</li>
+      <li>For iPhone, use the one-time permission option where available.</li>
+      <li>Audit your apps every few months: uninstall anything you haven’t used in weeks.</li>
+    </ul>
+  </div>
+
+  <div class="pr-block">
+    <h4>Final takeaway</h4>
+    <p>
+      Treat app permissions like keys: don’t hand them out casually. Tighten what apps can see and do, and you’ll reduce tracking, scams, and accidental leaks. Small effort, big privacy win.
+    </p>
+  </div>
+</div>
+
+
+<!-- ************************************************* ENCRYPTION ******************************************************************** -->
+
+<!-- Encryption section -->
+<div class="encryption-section">
+  <h2>Encryption</h2>
+
+  <div class="enc-block">
+    <p class="enc-sub">
+      Encryption sounds complicated, but it’s really just a way to turn your data into secret code so nobody else can read it. It’s how the internet keeps your private stuff — well, private.
+    </p>
+  </div>
+
+  <div class="enc-block">
+    <h4>What encryption actually does</h4>
+    <p>
+      Think of encryption like locking a message in a box before sending it. Only someone with the right key can open that box and read what’s inside.  
+      Without the key, it looks like random letters and numbers — useless to anyone who tries to peek.
+    </p>
+  </div>
+
+  <div class="enc-block">
+    <h4>Where you already use it (without realizing)</h4>
+    <ul class="enc-list">
+      <li><strong>WhatsApp, Signal, Telegram (private chats):</strong> Messages are end-to-end encrypted — only you and the receiver can read them.</li>
+      <li><strong>Banking & shopping sites:</strong> That little padlock icon (HTTPS) in your browser means encryption is active.</li>
+      <li><strong>Wi-Fi networks:</strong> WPA2/WPA3 encryption stops strangers from sniffing your internet traffic.</li>
+      <li><strong>Cloud backups:</strong> Google Drive, iCloud, and others encrypt your files while storing or transferring them.</li>
+    </ul>
+  </div>
+
+  <div class="enc-block">
+    <h4>Why it matters</h4>
+    <p>
+      Without encryption, anyone in between — hackers, your ISP, even that sketchy café Wi-Fi — could see what you’re doing or steal passwords and data.  
+      Encryption turns everything into unreadable garbage until it reaches the right destination.
+    </p>
+  </div>
+
+  <div class="enc-block">
+    <h4>How you can use it smartly</h4>
+    <ul class="enc-list">
+      <li>Always check for <strong>HTTPS</strong> before entering passwords or payment details.</li>
+      <li>Use <strong>encrypted messaging apps</strong> for private chats.</li>
+      <li>Turn on <strong>device encryption</strong> on your phone and laptop (it’s usually in security settings).</li>
+      <li>Don’t email sensitive info unless it’s through an encrypted platform.</li>
+      <li>Use a <strong>VPN</strong> when connecting to public Wi-Fi — it encrypts your traffic end-to-end.</li>
+    </ul>
+  </div>
+
+  <div class="enc-block">
+    <h4>In one line</h4>
+    <p>
+      Encryption keeps your secrets safe by making your data unreadable to everyone except the person it’s meant for.  
+      You don’t have to understand the math — just make sure it’s on.
+    </p>
+  </div>
+</div>
+
+
+<!-- 1) Identifying cyber attacks -->
+<div class="attack-id">
+  <h2>Identifying Cyber Attacks</h2>
+
+  <p>
+    Attacks don't always scream "I'm an attack." They look like weird emails, odd popups, or slow devices. Learn the usual signs so you can stop stuff early.
+  </p>
+
+  <h4>Common signs</h4>
+  <ul class="aid-list">
+    <li><strong>Unexpected messages:</strong> emails or DMs asking for passwords, money, or urgent clicks.</li>
+    <li><strong>Strange popups:</strong> fake prompts saying your device is infected and you must call or install something.</li>
+    <li><strong>Unusual logins:</strong> emails about logins you didn't do, or alerts from services you use.</li>
+    <li><strong>Slow or weird behavior:</strong> apps crashing, files changing, or high CPU/network with no reason.</li>
+  </ul>
+
+  <h4>When in doubt</h4>
+  <p>
+    Don't click. Pause, check the sender domain, open the service directly (not through links), and ask the person through another channel if it seems real.
+  </p>
+</div>
+
+<br>
+<!-- 2) Methods to avoid being on the radar -->
+<div class="avoid-radar">
+  <h2>How to Avoid Being on a Hacker's Radar</h2>
+
+  <p>
+    You don't need to live like a secret agent — just make yourself boring to hackers. They target easy victims, so your goal is simple: don’t be one.
+  </p>
+
+  <h4>Practical things that help</h4>
+  <ul class="radar-list">
+    <li><strong>Use unique passwords</strong> with a manager — never reuse them, especially for email or banking.</li>
+    <li><strong>Turn on 2FA</strong> everywhere you can — it shuts down most attacks immediately.</li>
+    <li><strong>Keep software updated</strong> — outdated apps are open doors.</li>
+    <li><strong>Install only trusted apps</strong> and delete unused ones; fewer apps mean fewer risks.</li>
+    <li><strong>Review browser extensions</strong> — remove anything you don’t recognize.</li>
+  </ul>
+
+  <h4>Reduce Social Exposure</h4>
+  <p>
+    Oversharing online makes you a data buffet for attackers. Every photo, bio, or “fun quiz” adds to your public profile — and hackers use that to guess passwords, security questions, or impersonate you.
+  </p>
+  <ul class="radar-list">
+    <li><strong>Think before posting:</strong> avoid sharing birthdates, school names, or locations in real time.</li>
+    <li><strong>Limit visibility:</strong> make social accounts private and restrict who can see personal info.</li>
+    <li><strong>Disable “about” details:</strong> remove emails or phone numbers from public profiles.</li>
+    <li><strong>Skip viral quizzes & random surveys:</strong> they often harvest personal info for phishing.</li>
+    <li><strong>Don’t tag locations live:</strong> post travel photos after you return, not during the trip.</li>
+  </ul>
+
+  <h4>Quick behavior rules</h4>
+  <p>
+    Treat unknown links, attachments, and friend requests like they’re traps — because they usually are.  
+    Verify sources, think before clicking, and build simple habits like auto-updates, strong passwords, and backups. They make you practically invisible to lazy attackers.
+  </p>
+</div>
+
+<br>
+
+
+<!-- 3) Immediate response if you're a victim -->
+<div class="incident-response">
+  <h2>Immediate Response If You’re a Victim</h2>
+
+  <p>
+    If something bad happens, act fast and orderly. Panicking makes mistakes; a quick checklist prevents more damage.
+  </p>
+
+  <h4>First 10 minutes (priority)</h4>
+  <ul class="ir-list">
+    <li><strong>Isolate:</strong> disconnect the affected device from the internet (turn off Wi-Fi / unplug Ethernet).</li>
+    <li><strong>Document:</strong> take screenshots of messages, ransom notes, or suspicious activity (timestamps matter).</li>
+    <li><strong>Change critical passwords</strong> from a clean device — email, bank, and recovery accounts first.</li>
+  </ul>
+
+  <h4>Next steps (day 1)</h4>
+  <ul class="ir-list">
+    <li><strong>Restore from backup</strong> if you have a recent clean copy; don’t restore backups made after the compromise.</li>
+    <li><strong>Revoke sessions and keys:</strong> sign out other devices and revoke OAuth tokens.</li>
+    <li><strong>Scan & clean:</strong> run antivirus/malware tools or reinstall the OS if you can’t be sure it’s clean.</li>
+  </ul>
+
+  <h4>Report & recover</h4>
+  <p>
+    Report the incident to your provider (email host, bank) and to your local CERT or police if theft/ransom is involved. Preserve records — they help reclamation and investigations.
+  </p>
+</div>
+
+
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-content">
+    <h3>Want to Learn More or Need Help?</h3>
+    <p>
+      Cybersecurity isn’t a one-time thing — it’s a habit.  
+      Here are some verified resources and helplines if you want to go deeper, report something, or cross-check any info above.
+    </p>
+
+    <div class="footer-links">
+      <h4>Trusted References</h4>
+      <ul>
+        <li><a href="https://www.cert-in.org.in/" target="_blank">CERT-In (India’s Cyber Emergency Response Team)</a></li>
+        <li><a href="https://staysafeonline.org/" target="_blank">Stay Safe Online (National Cybersecurity Alliance)</a></li>
+        <li><a href="https://www.cisa.gov/" target="_blank">CISA (Cybersecurity & Infrastructure Security Agency)</a></li>
+        <li><a href="https://haveibeenpwned.com/" target="_blank">Have I Been Pwned — check if your data was leaked</a></li>
+        <li><a href="https://www.europol.europa.eu/activities-services/public-awareness-and-prevention-guides" target="_blank">Europol Cyber Awareness Guides</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contacts">
+      <h4>Cyber Helplines (India)</h4>
+      <ul>
+        <li><strong>1930:</strong> National Cyber Crime Helpline (for financial frauds)</li>
+        <li><strong>155260:</strong> Cyber Financial Fraud Reporting Number</li>
+        <li><strong>www.cybercrime.gov.in:</strong> Official portal to report cybercrime</li>
+      </ul>
+    </div>
+
+    <div class="footer-end">
+      <p>Made with awareness and caffeine. © 2025 Cybersecurity Tips</p>
+    </div>
+  </div>
+</footer>
+
+
+</main>
+
+</body>
+</html>
